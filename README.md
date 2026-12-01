@@ -1,0 +1,79 @@
+# Khata Split
+
+An offline Flutter app for splitting shared expenses with flatmates, on trips or at dinners, in Pakistani rupees. Add who paid for what, and it shows who owes whom and the fewest payments that settle the group.
+
+[![Flutter CI](https://github.com/umair935/khata-split/actions/workflows/flutter.yml/badge.svg)](https://github.com/umair935/khata-split/actions/workflows/flutter.yml)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3-0175C2?style=flat&logo=dart&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material-3-757575?style=flat&logo=materialdesign&logoColor=white)
+![Offline](https://img.shields.io/badge/works-offline-1B7F5B?style=flat)
+
+## Features
+
+- Groups with their own members, for example "Flat 4B" or "Murree trip"
+- Three ways to split an expense: equally between selected people, by exact amounts, or by percentage
+- Live hint while adding an expense: each person's share, or how much is still left to assign
+- Balances: who gets money back and who owes, per person
+- Settle up: the fewest payments that clear every balance, with a button to record each payment once it is made
+- Swipe an expense away to delete it, with undo
+- Members who appear in an expense or payment cannot be removed by accident
+- Everything is stored on the device; no account or internet needed
+- Light and dark theme following the system setting
+
+## Screenshots
+
+Screenshots will be added from a device build.
+
+## How the money works
+
+- Amounts are stored as whole paisa (`int`), never as `double`, so 0.1 + 0.2 problems cannot happen.
+- **Equal split:** Rs 10 between three people is Rs 3.34, 3.33 and 3.33. The leftover paisa go one each to the first people, so the shares always add up to the total.
+- **Percentage split:** percentages are stored as basis points (100% = 10000) and divided with the largest-remainder method, again adding up exactly.
+- **Settle up:** each member's net balance is what they paid minus what they owe. The app repeatedly matches the person who owes the most with the person owed the most, which never needs more than n - 1 payments for n people.
+
+The logic lives in `lib/src/ledger.dart` and has no Flutter dependency, so it is covered by plain unit tests, including 500 randomly generated groups that must always balance to zero.
+
+## Project structure
+
+```
+lib/
+  main.dart                      loads saved data and starts the app
+  src/
+    app.dart                     MaterialApp and themes
+    ledger.dart                  splitting, balances and settle-up
+    money.dart                   rupee formatting and input parsing
+    models/group.dart            Group, Member, Expense, Settlement (JSON)
+    data/khata_store.dart        ChangeNotifier state, saved with shared_preferences
+    screens/                     groups, group detail, add expense, members
+    widgets/dialogs.dart         text input and confirmation dialogs
+test/
+  ledger_test.dart  money_test.dart  store_test.dart  widget_test.dart
+```
+
+State is a single `ChangeNotifier` (`KhataStore`) listened to with `ListenableBuilder`, so there is no state-management package to learn. Storage sits behind a small interface, which the tests replace with an in-memory version.
+
+## Getting started
+
+Requires Flutter 3.24 or newer.
+
+```bash
+git clone https://github.com/umair935/khata-split.git
+cd khata-split
+flutter create . --platforms=android,ios,web   # generates the platform folders
+flutter pub get
+flutter run
+```
+
+`flutter create .` only adds files that are missing; it does not touch `lib/` or `test/`.
+
+## Tests
+
+```bash
+flutter test
+```
+
+GitHub Actions runs `flutter analyze` and `flutter test` on every push and pull request, then builds the web app and a release APK and uploads both as workflow artifacts.
+
+## Author
+
+**Umair Aslam** · [GitHub](https://github.com/umair935) · [Portfolio](https://umair935-portfolio.vercel.app)
