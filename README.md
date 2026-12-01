@@ -54,7 +54,7 @@ State is a single `ChangeNotifier` (`KhataStore`) listened to with `ListenableBu
 
 ## Getting started
 
-Requires Flutter 3.24 or newer.
+Requires Flutter 3.47 or newer. Material widgets come from the standalone [`material_ui`](https://pub.dev/packages/material_ui) package rather than the deprecated `package:flutter/material.dart`.
 
 ```bash
 git clone https://github.com/umair935/khata-split.git
