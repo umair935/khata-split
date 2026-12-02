@@ -20,10 +20,6 @@ An offline Flutter app for splitting shared expenses with flatmates, on trips or
 - Everything is stored on the device; no account or internet needed
 - Light and dark theme following the system setting
 
-## Screenshots
-
-Screenshots will be added from a device build.
-
 ## How the money works
 
 - Amounts are stored as whole paisa (`int`), never as `double`, so 0.1 + 0.2 problems cannot happen.
