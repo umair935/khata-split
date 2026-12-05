@@ -58,6 +58,10 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create . --platforms=web --project-name khata_split
+      - name: Set page title and description
+        run: |
+          sed -i 's|<title>.*</title>|<title>Khata Split</title>|; s|A new Flutter project.|Split shared expenses in PKR and settle up with the fewest payments.|' web/index.html
+          sed -i 's|"name": "khata_split"|"name": "Khata Split"|; s|"short_name": "khata_split"|"short_name": "Khata Split"|; s|A new Flutter project.|Split shared expenses in PKR and settle up with the fewest payments.|' web/manifest.json
       - run: flutter build web --release --base-href /khata-split/
       - uses: peaceiris/actions-gh-pages@v4
         with:

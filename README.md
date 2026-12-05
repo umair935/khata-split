@@ -2,6 +2,8 @@
 
 An offline Flutter app for splitting shared expenses with flatmates, on trips or at dinners, in Pakistani rupees. Add who paid for what, and it shows who owes whom and the fewest payments that settle the group.
 
+**Live demo:** [umair935.github.io/khata-split/](https://umair935.github.io/khata-split/)
+
 [![Flutter CI](https://github.com/umair935/khata-split/actions/workflows/flutter.yml/badge.svg)](https://github.com/umair935/khata-split/actions/workflows/flutter.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3-0175C2?style=flat&logo=dart&logoColor=white)
