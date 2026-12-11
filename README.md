@@ -10,6 +10,18 @@ An offline Flutter app for splitting shared expenses with flatmates, on trips or
 ![Material 3](https://img.shields.io/badge/Material-3-757575?style=flat&logo=materialdesign&logoColor=white)
 ![Offline](https://img.shields.io/badge/works-offline-1B7F5B?style=flat)
 
+<p align="center"><img src="docs/images/poster.jpg" alt="Khata Split overview" width="460"></p>
+
+## Screenshots
+
+<p>
+  <img src="docs/images/01-a-group-for-every-shared-bill.jpg" alt="A group for every shared bill" width="49%">
+  <img src="docs/images/02-add-an-expense-in-seconds.jpg" alt="Add an expense in seconds" width="49%">
+  <img src="docs/images/03-every-expense-in-one-list.jpg" alt="Every expense in one list" width="49%">
+  <img src="docs/images/04-who-owes-and-who-gets-money-back.jpg" alt="Who owes and who gets money back" width="49%">
+  <img src="docs/images/05-settle-up-with-the-fewest-payments.jpg" alt="Settle up with the fewest payments" width="49%">
+</p>
+
 ## Features
 
 - Groups with their own members, for example "Flat 4B" or "Murree trip"
